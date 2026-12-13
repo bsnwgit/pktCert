@@ -17,7 +17,7 @@ import {
 } from '../api/client'
 import HelpButton from '../components/HelpButton'
 
-const INPUT = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
+const INPUT = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 const BTN = 'bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white text-sm font-medium rounded-lg px-4 py-2 transition-colors'
 const CARD = 'bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-4'
 

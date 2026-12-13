@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   // Relative asset paths — required for pkthub's proxy embed (Context
@@ -8,7 +9,7 @@ export default defineConfig({
   // absolute-path <link>/import() URLs at runtime that only a relative
   // `base` + the app's own <base href> in index.html can fix.
   base: './',
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   server: {
     port: 5175,
     proxy: {

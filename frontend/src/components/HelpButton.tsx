@@ -5,7 +5,7 @@ export default function HelpButton({ title, children }: { title: string; childre
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} title="How this works"
-        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-sky-500 text-sky-400 hover:text-white hover:border-sky-400 hover:bg-sky-500 text-[10px] font-semibold leading-none transition-colors flex-shrink-0">
+        className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-sky-500 text-sky-400 hover:text-white hover:border-sky-400 hover:bg-sky-500 text-[10px] font-semibold leading-none transition-colors shrink-0">
         ?
       </button>
       {open && (

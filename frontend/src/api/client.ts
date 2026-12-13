@@ -762,6 +762,8 @@ export interface CsrConfig {
   template_id: number | null
   max_per_hour: number
   max_pending: number
+  server_url: string
+  submit_url?: string
 }
 
 export interface CertRequest {

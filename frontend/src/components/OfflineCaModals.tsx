@@ -11,8 +11,8 @@ import { useEffect, useState } from 'react'
 import { api, CertificateAuthority } from '../api/client'
 import { downloadFile, safeFilename } from '../utils/download'
 
-const INPUT = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
-const TEXTAREA = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-white resize-none focus:outline-none focus:ring-2 focus:ring-sky-500'
+const INPUT = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
+const TEXTAREA = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-white resize-none focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 
 function copyToClipboard(text: string) {
   navigator.clipboard?.writeText(text).catch(() => {})

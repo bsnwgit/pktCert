@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@config '../tailwind.config.js';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    FOUNDATION THEME — global layer (shared by every pkt* app)
@@ -134,6 +133,35 @@
   ::-webkit-scrollbar-thumb { background: rgba(216, 180, 110, 0.42); border-radius: 0; }
   ::-webkit-scrollbar-thumb:hover { background: rgba(216, 180, 110, 0.7); }
   ::-webkit-scrollbar-corner { background: transparent; }
+}
+
+/* ── Text fields outrank utilities ───────────────────────────────────────
+   Tailwind's cascade layers let any utility beat a base rule, however
+   specific. These typed-input properties must still win over a text-sm on
+   the element, so they are restated outside any layer. */
+input[type="text"], input[type="password"], input[type="email"],
+input[type="number"], input[type="search"], input[type="url"],
+input[type="date"], input[type="datetime-local"], input[type="time"] {
+  color: var(--f-ink);
+  font-family: theme('fontFamily.mono');
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  transition: border-color 0.18s, box-shadow 0.18s, background-color 0.18s;
+}
+
+/* A bare border or divider is a warm hairline, not the text colour. */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: theme('borderColor.DEFAULT');
+  }
+}
+
+/* Faded hairlines: the /NN is the alpha itself. Left to the modifier it
+   multiplies the hairline's own alpha and the line all but vanishes. */
+@layer utilities {
+  .border-gray-500\/40, .border-slate-500\/40 { border-color: rgba(216, 180, 110, 0.4); }
+  :where(.divide-gray-800\/50 > :not(:last-child)) { border-color: rgba(216, 180, 110, 0.5); }
+  :where(.divide-gray-800\/60 > :not(:last-child)) { border-color: rgba(216, 180, 110, 0.6); }
 }
 
 @layer components {

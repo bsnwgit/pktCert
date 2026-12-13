@@ -11,7 +11,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api, CertificateAuthority, CertTemplate, EnrollmentProfile, EnrollmentProtocol, EnrollmentLogEntry } from '../api/client'
 import HelpButton from '../components/HelpButton'
 
-const INPUT = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
+const INPUT = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 
 function fmtDate(ts: string | null): string {
   if (!ts) return '—'

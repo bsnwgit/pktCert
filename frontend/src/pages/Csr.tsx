@@ -12,7 +12,7 @@ const STATUS_STYLES: Record<string, string> = {
   revoked: 'bg-gray-500/20 text-gray-400 border border-gray-500/40',
 }
 
-const INPUT = 'bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-500'
+const INPUT = 'bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500'
 
 function fmtDate(ts: string | null): string {
   if (!ts) return '—'
@@ -20,8 +20,43 @@ function fmtDate(ts: string | null): string {
   return new Date(utc).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 }
 
-function copyToClipboard(text: string) {
-  navigator.clipboard?.writeText(text).catch(() => {})
+// The clipboard API exists only on https (or localhost), and a proxy frame may
+// refuse it, so fall back to copying a selection.
+function copySelection(text: string): boolean {
+  const area = document.createElement('textarea')
+  area.value = text
+  area.style.position = 'fixed'
+  area.style.opacity = '0'
+  document.body.appendChild(area)
+  area.select()
+  const copied = document.execCommand('copy')
+  area.remove()
+  return copied
+}
+
+async function copyToClipboard(text: string): Promise<boolean> {
+  if (!navigator.clipboard) return copySelection(text)
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    return copySelection(text)
+  }
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [result, setResult] = useState<'copied' | 'failed' | null>(null)
+  useEffect(() => {
+    if (!result) return
+    const timer = setTimeout(() => setResult(null), 2000)
+    return () => clearTimeout(timer)
+  }, [result])
+  return (
+    <button onClick={async () => setResult(await copyToClipboard(text) ? 'copied' : 'failed')} aria-live="polite"
+      className={`text-xs ${result === 'copied' ? 'text-emerald-400' : result === 'failed' ? 'text-red-400' : 'text-sky-400 hover:text-sky-300'}`}>
+      {result === 'copied' ? '✓ Copied' : result === 'failed' ? 'Copy failed' : 'Copy'}
+    </button>
+  )
 }
 
 function Command({ label, text }: { label: string; text: string }) {
@@ -29,7 +64,7 @@ function Command({ label, text }: { label: string; text: string }) {
     <div>
       <div className="flex items-center justify-between">
         <p className="text-xs text-white">{label}</p>
-        <button onClick={() => copyToClipboard(text)} className="text-xs text-sky-400 hover:text-sky-300">Copy</button>
+        <CopyButton text={text} />
       </div>
       <pre className="bg-gray-950 border border-gray-800 rounded-lg p-2 text-xs text-white font-mono whitespace-pre-wrap break-all">{text}</pre>
     </div>
@@ -117,7 +152,7 @@ export default function Csr() {
 
   const pending = requests.filter(r => r.status === 'pending')
   const decided = requests.filter(r => r.status !== 'pending')
-  const origin = window.location.origin
+  const submitUrl = config?.submit_url ?? ''
 
   return (
     <div className="space-y-4">
@@ -132,6 +167,16 @@ export default function Csr() {
 
       {error && <div className="bg-red-900/20 border border-red-800/40 rounded-xl p-3 text-sm text-red-400">{error}</div>}
       {message && <div className="bg-gray-900 border border-gray-800 rounded-xl p-3 text-sm text-white">{message}</div>}
+
+      {submitUrl && (
+        <div className="bg-gray-900 border border-gray-800 rounded-xl p-4">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs text-white">Web servers send their CSR to</p>
+            <CopyButton text={submitUrl} />
+          </div>
+          <p className="text-base text-sky-300 font-mono break-all">{submitUrl}</p>
+        </div>
+      )}
 
       {config && config.allowed_subnets.length === 0 && (
         <div className="bg-amber-900/20 border border-amber-800/40 rounded-xl p-4 text-sm text-amber-300">
@@ -226,6 +271,11 @@ export default function Csr() {
             <textarea rows={4} value={subnetText} disabled={!isAdmin} placeholder="192.0.2.0/24"
               onChange={e => setSubnetText(e.target.value)} className={`${INPUT} block w-full mt-1 font-mono`} />
           </label>
+          <label className="block text-xs text-white">
+            Server address (leave empty to use this machine's address)
+            <input value={config.server_url} disabled={!isAdmin} placeholder="http://pktcert.example.com:8763"
+              onChange={e => setConfig({ ...config, server_url: e.target.value })} className={`${INPUT} block w-full mt-1 font-mono`} />
+          </label>
           <div className="flex gap-4 flex-wrap">
             <label className="text-xs text-white">
               Requests per hour, per host
@@ -266,7 +316,7 @@ export default function Csr() {
         <Command label="1. Create a key and CSR (change the name)"
           text={'openssl req -new -newkey rsa:2048 -nodes -keyout server.key -out server.csr -subj "/CN=www.example.com" -addext "subjectAltName=DNS:www.example.com"'} />
         <Command label="2. Send it; keep the collect_url from the reply"
-          text={`curl --fail-with-body -sS -H "Content-Type: application/pkcs10" --data-binary @server.csr ${origin}/csr-submit`} />
+          text={`curl --fail-with-body -sS -H "Content-Type: application/pkcs10" --data-binary @server.csr ${submitUrl}`} />
         <Command label="3. After approval, collect the certificate chain"
           text={'curl --fail-with-body -sS -o server.crt -w "%{http_code}\\n" COLLECT_URL'} />
         <p className="text-xs text-white">Step 3 prints 200 when server.crt holds the certificate, and 202 while it is still waiting.</p>
