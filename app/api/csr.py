@@ -469,3 +469,22 @@ async def reject(
     await db.commit()
     log.info(f"CSR request {request_id} rejected by {user['username']}")
     return await _fetch(db, request_id)
+
+
+@router.delete("/requests/{request_id}", status_code=204)
+async def delete_rejected(request_id: int, user: AdminUser, db: aiosqlite.Connection = Depends(get_db)):
+    """Removes a rejected request, so a rejection made by mistake can be undone:
+    the row no longer counts against the sender's hourly limit and it can send
+    the CSR again. Only rejected ones; the rest are the record of what was
+    signed or is still waiting."""
+    async with db.execute("SELECT common_name, source_ip FROM csr_requests WHERE id = ?", (request_id,)) as cur:
+        row = await cur.fetchone()
+    cur = await db.execute("DELETE FROM csr_requests WHERE id = ? AND status = 'rejected'", (request_id,))
+    if cur.rowcount != 1:
+        await db.rollback()
+        raise HTTPException(409, "Only a rejected request can be deleted")
+    await db.commit()
+    log.info(
+        f"Rejected CSR request {request_id} for '{row['common_name']}' from {row['source_ip']} "
+        f"deleted by {user['username']}"
+    )

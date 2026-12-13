@@ -214,6 +214,9 @@ The server endpoint, `/csr-submit`, has no login. It is contained by:
   (default 1).
 - **Approval**: nothing is signed until an admin approves it.
 
+An admin can delete a rejected request. It then no longer counts against that
+host's limits and its ticket stops working, so the server sends the CSR again.
+
 The address checked is the one the connection came from. Behind a proxy on
 another host every server appears as the proxy, so subnets and limits apply to
 the proxy; `X-Forwarded-For` is honoured only from a proxy on the pktCert machine.

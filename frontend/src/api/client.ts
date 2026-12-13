@@ -317,6 +317,8 @@ export const api = {
     request<CsrRequest>(`/csr/requests/${id}/approve`, { method: 'POST', body: JSON.stringify(body) }),
   rejectCsr: (id: number, note = '') =>
     request<CsrRequest>(`/csr/requests/${id}/reject`, { method: 'POST', body: JSON.stringify({ note }) }),
+  deleteCsr: (id: number) =>
+    request<void>(`/csr/requests/${id}`, { method: 'DELETE' }),
 
   // -- Enrolment profiles (EST / SCEP device enrolment) ------------------------------
   getEnrollmentProfiles: () => request<EnrollmentProfile[]>('/enrollment-profiles'),

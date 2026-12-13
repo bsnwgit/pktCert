@@ -146,6 +146,11 @@ export default function Csr() {
     })
   }
 
+  const remove = (r: CsrRequest) => {
+    if (!window.confirm(`Delete the rejected request for ${r.common_name}? The server can then send it again.`)) return
+    run(r.id, () => api.deleteCsr(r.id))
+  }
+
   // A saved default only counts while it still names something that can be used.
   const caFor = (r: CsrRequest) => choice[r.id]?.ca_id ?? cas.find(c => c.id === config?.ca_id)?.id
   const templateFor = (r: CsrRequest) => choice[r.id]?.template_id ?? templates.find(t => t.id === config?.template_id)?.id
@@ -175,6 +180,10 @@ export default function Csr() {
             <CopyButton text={submitUrl} />
           </div>
           <p className="text-base text-sky-300 font-mono break-all">{submitUrl}</p>
+          <p className="text-xs text-white mt-2">
+            The <span className="font-mono">/csr-submit</span> path may not be needed: some apps add it themselves.
+            For those, enter only <span className="text-sky-300 font-mono break-all">{submitUrl.replace(/\/csr-submit$/, '')}</span>
+          </p>
         </div>
       )}
 
@@ -257,6 +266,12 @@ export default function Csr() {
                   Revoke
                 </button>
               </div>
+            )}
+            {isAdmin && r.status === 'rejected' && (
+              <button onClick={() => remove(r)} disabled={busy === r.id}
+                className="text-xs bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white rounded-lg px-3 py-1.5">
+                Delete
+              </button>
             )}
           </div>
         )
