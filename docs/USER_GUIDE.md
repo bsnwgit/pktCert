@@ -233,6 +233,9 @@ For a web server that makes its own private key. It sends a certificate signing
 request (CSR), an admin approves it here, and the server collects the
 certificate. The key never leaves the server.
 
+- The address servers send to is shown at the top of the page. It is this
+  machine's own address; set **Server address** under Settings to show a host
+  name instead.
 - **Waiting for approval** shows who sent each request and every name it asks
   for. Choose the certificate authority and template (pre-filled from Settings,
   if set there), then **Approve** or **Reject**.

@@ -79,8 +79,8 @@ export default function TimeRangeControl({ value, onChange }: { value: TimeRange
     onChange({ since: localInputToSqlUtc(from), until: localInputToSqlUtc(to) })
   }
 
-  const selectCls = 'bg-gray-800 border border-gray-700 text-white text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-sky-500'
-  const inputCls = 'bg-gray-800 border border-gray-700 text-white text-sm rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-sky-500'
+  const selectCls = 'bg-gray-800 border border-gray-700 text-white text-sm rounded-lg px-2.5 py-1.5 focus:outline-hidden focus:ring-1 focus:ring-sky-500'
+  const inputCls = 'bg-gray-800 border border-gray-700 text-white text-sm rounded-lg px-2.5 py-1.5 focus:outline-hidden focus:ring-1 focus:ring-sky-500'
 
   return (
     <div className="flex items-center gap-2 flex-wrap">

@@ -76,7 +76,7 @@ function GenerateModal({ cas, onClose, onSaved }: { cas: CertificateAuthority[];
     }
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 py-8 px-4" onClick={onClose}>
@@ -125,7 +125,7 @@ function GenerateModal({ cas, onClose, onSaved }: { cas: CertificateAuthority[];
                 <label className="block text-xs text-white mb-1">Root certificate (PEM)</label>
                 <textarea value={certPem} onChange={e => setCertPem(e.target.value)} rows={7}
                   placeholder="-----BEGIN CERTIFICATE-----"
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-white resize-none focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-white resize-none focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
               </div>
               <p className="text-xs text-slate-400">
                 Next step: use <span className="text-gray-300">Request Intermediate</span> on this CA to generate a
@@ -209,12 +209,12 @@ function GenerateModal({ cas, onClose, onSaved }: { cas: CertificateAuthority[];
               <div>
                 <label className="block text-xs text-white mb-1">Certificate (PEM)</label>
                 <textarea value={certPem} onChange={e => setCertPem(e.target.value)} rows={5} placeholder="-----BEGIN CERTIFICATE-----"
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-white resize-none focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-white resize-none focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
               </div>
               <div>
                 <label className="block text-xs text-white mb-1">Private Key (PEM)</label>
                 <textarea value={privateKeyPem} onChange={e => setPrivateKeyPem(e.target.value)} rows={5} placeholder="-----BEGIN PRIVATE KEY-----"
-                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-white resize-none focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs font-mono text-white resize-none focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
               </div>
               <div>
                 <label className="block text-xs text-white mb-1">Key passphrase (if the key is encrypted)</label>

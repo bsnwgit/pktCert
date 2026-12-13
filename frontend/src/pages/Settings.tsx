@@ -35,7 +35,7 @@ function TextInput({ value, onChange, placeholder = '', secret = false, mono = f
       value={value}
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
-      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500 ${mono ? 'font-mono' : ''}`}
+      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500 ${mono ? 'font-mono' : ''}`}
     />
   )
 }
@@ -48,7 +48,7 @@ function NumberInput({ value, onChange, min, max }: {
       type="number" min={min} max={max}
       value={value}
       onChange={e => onChange(parseInt(e.target.value) || 0)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500"
     />
   )
 }
@@ -72,7 +72,7 @@ function SelectInput({ value, onChange, options }: {
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500"
     >
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -505,7 +505,7 @@ function CertTextarea({ value, onChange, rows = 4, placeholder = 'MIIDp…', sec
         onChange={e => onChange(e.target.value)}
         rows={rows}
         placeholder={placeholder}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500 font-mono resize-y"
       />
       {dragging && (
         <div className="absolute inset-0 flex items-center justify-center rounded-lg pointer-events-none">
@@ -538,7 +538,7 @@ function MetadataPasteBox({ onParsed }: { onParsed: (r: { entity_id: string; sso
         onChange={e => handleChange(e.target.value)}
         rows={5}
         placeholder={'<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" …>'}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500 font-mono resize-y"
       />
       {status === 'ok' && <p className="text-xs text-emerald-400">✓ {msg}</p>}
       {status === 'error' && <p className="text-xs text-red-400">✗ {msg}</p>}
@@ -694,7 +694,7 @@ function IntegrationFormModal({ integration, onClose, onSaved }: {
     }
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500'
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50" onClick={onClose}>
@@ -969,7 +969,7 @@ function ApiKeysTab({ title, help, providers, lucid }: {
     }
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500 font-mono'
 
   return (
     <div className="space-y-6">
@@ -1155,12 +1155,12 @@ function UserModal({ user, onClose, onSaved }: UserModalProps) {
           <div>
             <label className="text-xs text-white block mb-1">Username</label>
             <input value={form.username} onChange={e => set('username', e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Email</label>
             <input type="email" value={form.email} onChange={e => set('email', e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">
@@ -1168,12 +1168,12 @@ function UserModal({ user, onClose, onSaved }: UserModalProps) {
             </label>
             <input type="password" value={form.password} onChange={e => set('password', e.target.value)}
               placeholder={editing ? '••••••••' : 'Required'}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Role</label>
             <select value={form.role} onChange={e => set('role', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500">
               <option value="admin">admin</option>
               <option value="analyst">analyst</option>
               <option value="viewer">viewer</option>
@@ -1228,12 +1228,12 @@ function ResetPasswordModal({ user, onClose }: ResetPwProps) {
           <div>
             <label className="text-xs text-white block mb-1">New Password</label>
             <input type="password" value={pw} onChange={e => setPw(e.target.value)} required autoFocus
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Confirm Password</label>
             <input type="password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-sky-500" />
           </div>
           {err && <p className="text-red-400 text-xs">{err}</p>}
           <div className="flex justify-end gap-3 pt-2">
@@ -1321,7 +1321,7 @@ function UsersTab() {
             value={userFilter}
             onChange={e => setUserFilter(e.target.value)}
             placeholder="Filter users…"
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-none focus:ring-1 focus:ring-sky-500"
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-hidden focus:ring-1 focus:ring-sky-500"
           />
           {userFilter && <button onClick={() => setUserFilter('')} className="text-xs text-white hover:text-white">✕</button>}
           <button onClick={() => setModal('create')}
@@ -1917,7 +1917,7 @@ export default function Settings() {
       {/* Security */}
       {tab === 'security' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {SECURITY_TABS.filter(st => !st.adminOnly || isAdmin).map(st => (
               <button
                 key={st.id}
@@ -2066,7 +2066,7 @@ export default function Settings() {
       {/* Data */}
       {tab === 'data' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {DATA_TABS.map(dt => (
               <button
                 key={dt.id}
@@ -2428,7 +2428,7 @@ export default function Settings() {
               </Field>
               <Field label="Payload template" hint="Jinja2 template; vars: alert_name, message, severity, fired_at">
                 <textarea value={str('notify_webhook_payload_template')} onChange={e => set('notify_webhook_payload_template', e.target.value)}
-                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
               </Field>
               <SendTestButton channel="webhook" />
             </>
@@ -2829,7 +2829,7 @@ function SslPanel() {
         <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-400 flex-shrink-0"></span>
+              <span className="w-2 h-2 rounded-full bg-green-400 shrink-0"></span>
               <span className="text-sm font-medium text-white">Certificate installed</span>
             </div>
             <span className={`text-xs font-medium ${expColor}`}>{expBadge}</span>
@@ -2844,7 +2844,7 @@ function SslPanel() {
         </div>
       ) : (
         <div className="flex items-center gap-2 text-sm text-white">
-          <span className="w-2 h-2 rounded-full bg-gray-600 flex-shrink-0"></span>
+          <span className="w-2 h-2 rounded-full bg-gray-600 shrink-0"></span>
           No certificate installed · running HTTP
         </div>
       )}
@@ -2868,7 +2868,7 @@ function SslPanel() {
             <label className="block text-xs text-gray-400 mb-1">Passphrase</label>
             <input type="password" value={passphrase} onChange={e => setPassphrase(e.target.value)}
               placeholder="PFX passphrase"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
           </div>
           <div className="flex items-center gap-3">
             <button onClick={uploadPfx} disabled={!pfxReady || uploading}

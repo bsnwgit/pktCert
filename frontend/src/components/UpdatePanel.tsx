@@ -123,7 +123,7 @@ export default function UpdatePanel({ isAdmin }: { isAdmin: boolean }) {
     } finally { setBusy('') }
   }
 
-  const input = 'bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-sky-500'
+  const input = 'bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-sky-500'
   const button = 'px-3 py-1.5 text-sm rounded-lg text-white disabled:opacity-50'
 
   return (

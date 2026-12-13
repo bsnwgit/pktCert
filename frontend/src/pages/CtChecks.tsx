@@ -179,9 +179,9 @@ export default function CtChecks() {
         <div className="flex items-center gap-3 flex-wrap">
           <h2 className="text-sm font-semibold text-white">Recent checks</h2>
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search name, user, issuer, host…"
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-64 focus:outline-none focus:ring-1 focus:ring-sky-500" />
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-64 focus:outline-hidden focus:ring-1 focus:ring-sky-500" />
           <select value={verdict} onChange={e => setVerdict(e.target.value)}
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500">
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500">
             <option value="">All results</option>
             {Object.entries(CT_VERDICTS).map(([v, { label }]) => <option key={v} value={v}>{label}</option>)}
           </select>

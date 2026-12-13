@@ -170,7 +170,7 @@ function IssueModal({ cas, templates, onClose, onIssued }: {
     }
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 py-8 px-4" onClick={onClose}>
@@ -751,13 +751,13 @@ function UploadModal({ onClose, onUploaded }: { onClose: () => void; onUploaded:
             <div>
               <label className="block text-xs text-white mb-1">PFX/P12 export passphrase</label>
               <input type="password" value={passphrase} onChange={e => setPassphrase(e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
             </div>
           )}
           <div>
             <label className="block text-xs text-white mb-1">Install / use passcode (optional)</label>
             <input value={passcode} onChange={e => setPasscode(e.target.value)} placeholder="Anything ops needs to install or use this certificate"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500" />
           </div>
           {error && <p className="text-sm text-red-400">{error}</p>}
           <div className="flex items-center gap-3 pt-1">
@@ -869,9 +869,9 @@ export default function Certificates() {
 
       <div className="flex items-center gap-3 flex-wrap">
         <input value={search} onChange={e => { setSearch(e.target.value); setPage(1) }} placeholder="Search common name or host…"
-          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-64 focus:outline-none focus:ring-1 focus:ring-sky-500" />
+          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-64 focus:outline-hidden focus:ring-1 focus:ring-sky-500" />
         <select value={statusFilter} onChange={e => setStatus(e.target.value)}
-          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500">
+          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500">
           <option value="">All statuses</option>
           <option value="valid">Valid</option>
           <option value="expiring">Expiring</option>
@@ -880,7 +880,7 @@ export default function Certificates() {
           <option value="superseded">Superseded</option>
         </select>
         <select value={sourceFilter} onChange={e => { setSourceFilter(e.target.value); setPage(1) }}
-          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500">
+          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500">
           <option value="">All sources</option>
           <option value="scan">Scanned</option>
           <option value="ct">CT Search</option>
@@ -910,7 +910,7 @@ export default function Certificates() {
         <div className="flex items-center gap-2">
           <label htmlFor="certs-per-page" className="text-xs text-gray-400">Certificates per page:</label>
           <select id="certs-per-page" value={pageSize} onChange={e => changePageSize(Number(e.target.value))}
-            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500">
+            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500">
             {PAGE_SIZE_OPTIONS.map(size => <option key={size} value={size}>{size}</option>)}
           </select>
         </div>

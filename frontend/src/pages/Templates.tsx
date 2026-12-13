@@ -38,7 +38,7 @@ function TemplateForm({ initial, cas, onSave, onCancel, saving }: {
 }) {
   const [form, setForm] = useState<FormData>(initial)
   const set = <K extends keyof FormData>(k: K, v: FormData[K]) => setForm(f => ({ ...f, [k]: v }))
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 
   const toggle = (key: 'key_usage' | 'extended_key_usage', value: string) => {
     set(key, form[key].includes(value) ? form[key].filter(v => v !== value) : [...form[key], value])

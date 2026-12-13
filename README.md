@@ -125,6 +125,7 @@ systemd service. Credentials print once at the end — save them.
   Deploy](#frontend-build--deploy) if unavailable at install time)
 - Ubuntu 22.04/24.04 LTS (install.sh targets apt; other distros need manual
   package installation)
+- Browser: Safari 16.4+, Chrome 111+ or Firefox 128+ (required by Tailwind CSS 4)
 
 ## Installation
 

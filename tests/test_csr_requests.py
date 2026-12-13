@@ -109,6 +109,16 @@ async def main() -> int:
     check("limits default to one an hour and one waiting",
           (r.json()["max_per_hour"], r.json()["max_pending"]) == (1, 1), r.text)
 
+    print("\n── the address shown to servers ──")
+    url = r.json()["submit_url"]
+    check("an address is offered without setup", url.startswith("http://") and url.endswith(":8763/csr-submit"), url)
+    base = {"allowed_subnets": ["192.0.2.0/24"], "ca_id": ca_id, "template_id": tpl_id}
+    r = admin.put("/api/csr/config", json={**base, "server_url": "http://pki.example.com:8763/"})
+    check("an override is used", r.json().get("submit_url") == "http://pki.example.com:8763/csr-submit", r.text[:200])
+    r = admin.put("/api/csr/config", json={**base, "server_url": "http://x.example.com;id"})
+    check("an address that is not scheme://host:port is rejected", r.status_code == 400, f"HTTP {r.status_code}")
+    admin.put("/api/csr/config", json=base)
+
     print("\n── who may send, and what ──")
     r = outsider.post("/csr-submit", content=csr, headers=PEM_TYPE)
     check("an address outside the subnet is refused", r.status_code == 403, f"HTTP {r.status_code}")

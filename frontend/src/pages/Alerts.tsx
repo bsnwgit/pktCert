@@ -113,7 +113,7 @@ function ParamField({ param, value, onChange }: {
   value: unknown
   onChange: (v: unknown) => void
 }) {
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
   const current = value ?? param.default
 
   if (param.type === 'multiselect') {
@@ -176,7 +176,7 @@ function RuleForm({ initial, conditions, onSave, onCancel, saving }: {
     set('channels', form.channels.includes(ch) ? form.channels.filter(c => c !== ch) : [...form.channels, ch])
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 
   return (
     <div className="bg-gray-900 border border-sky-500/30 rounded-xl p-5 space-y-5">
@@ -541,10 +541,10 @@ export default function Alerts() {
           <div className="flex items-center gap-3 flex-wrap">
             <input value={eventsFilter} onChange={e => { setEventsFilter(e.target.value); setEventsPage(1) }}
               placeholder="Filter by message…"
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-none focus:ring-1 focus:ring-sky-500" />
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-hidden focus:ring-1 focus:ring-sky-500" />
             {eventsFilter && <button onClick={() => { setEventsFilter(''); setEventsPage(1) }} className="text-xs text-white hover:text-white">✕</button>}
             <select value={eventsSevFilter} onChange={e => { setEventsSevFilter(e.target.value); setEventsPage(1) }}
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500">
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500">
               <option value="">All severities</option>
               <option value="critical">Critical</option>
               <option value="warning">Warning</option>
@@ -575,7 +575,7 @@ export default function Alerts() {
                   id="active-alerts-per-page"
                   value={eventsPageSize}
                   onChange={e => changeEventsPageSize(Number(e.target.value))}
-                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
                 >
                   {PAGE_SIZE_OPTIONS.map(size => (
                     <option key={size} value={size}>{size}</option>
@@ -601,10 +601,10 @@ export default function Alerts() {
           <div className="flex items-center gap-3 flex-wrap">
             <input value={historyFilter} onChange={e => { setHistoryFilter(e.target.value); setHistoryPage(1) }}
               placeholder="Filter by message…"
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-none focus:ring-1 focus:ring-sky-500" />
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-56 focus:outline-hidden focus:ring-1 focus:ring-sky-500" />
             {historyFilter && <button onClick={() => { setHistoryFilter(''); setHistoryPage(1) }} className="text-xs text-white hover:text-white">✕</button>}
             <select value={historySevFilter} onChange={e => { setHistorySevFilter(e.target.value); setHistoryPage(1) }}
-              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-sky-500">
+              className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-sky-500">
               <option value="">All severities</option>
               <option value="critical">Critical</option>
               <option value="warning">Warning</option>
@@ -633,7 +633,7 @@ export default function Alerts() {
                   id="history-alerts-per-page"
                   value={historyPageSize}
                   onChange={e => changeHistoryPageSize(Number(e.target.value))}
-                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500"
+                  className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500"
                 >
                   {PAGE_SIZE_OPTIONS.map(size => (
                     <option key={size} value={size}>{size}</option>
@@ -663,7 +663,7 @@ export default function Alerts() {
           <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
             <div className="px-4 py-2.5 border-b border-gray-800 flex items-center gap-3 flex-wrap">
               <input value={rulesFilter} onChange={e => setRulesFilter(e.target.value)} placeholder="Filter by name, condition, severity…"
-                className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-64 focus:outline-none focus:ring-1 focus:ring-sky-500" />
+                className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 w-64 focus:outline-hidden focus:ring-1 focus:ring-sky-500" />
               {rulesFilter && <button onClick={() => setRulesFilter('')} className="text-xs text-white hover:text-white">✕</button>}
               <span className="text-xs text-white ml-auto">{filteredRules.length} rule{filteredRules.length !== 1 ? 's' : ''}</span>
             </div>

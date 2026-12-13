@@ -25,6 +25,9 @@ import json
 import logging
 import re
 import secrets
+import socket
+from pathlib import Path
+from urllib.parse import urlsplit
 
 import aiosqlite
 from cryptography import x509
@@ -37,6 +40,7 @@ from pydantic import BaseModel, Field
 from app.api import certificates as certificates_api
 from app.auth.throttle import client_address
 from app.cert import x509_utils
+from app.config import get_settings
 from app.database import get_db
 from app.dependencies import AdminUser, CurrentUser
 
@@ -73,11 +77,34 @@ def _as_int(value, default: int) -> int:
     return default
 
 
+def detected_server_url() -> str:
+    """This machine's own address, for servers to send to. Not taken from the
+    browser's request: through pktHub that names pktHub, not pktCert."""
+    settings = get_settings()
+    ssl_dir = Path(settings.ssl_dir)
+    scheme = "https" if (ssl_dir / "server.crt").exists() and (ssl_dir / "server.key").exists() else "http"
+    host = settings.host
+    if host in ("", "0.0.0.0", "::"):
+        try:
+            # Connecting a UDP socket sends nothing; it only picks the
+            # outgoing interface. The target is a documentation address.
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.connect(("192.0.2.1", 9))
+                host = s.getsockname()[0]
+        except OSError:
+            host = socket.getfqdn()
+    return f"{scheme}://{host}:{settings.port}"
+
+
 async def load_config(db: aiosqlite.Connection) -> dict:
     subnets = await _setting(db, "csr_allowed_subnets")
     ca_id = await _setting(db, "csr_ca_id")
     template_id = await _setting(db, "csr_template_id")
+    server_url = await _setting(db, "csr_server_url")
+    server_url = server_url if isinstance(server_url, str) else ""
     return {
+        "server_url": server_url,
+        "submit_url": f"{server_url or detected_server_url()}/csr-submit",
         "allowed_subnets": [str(s) for s in subnets] if isinstance(subnets, list) else [],
         "ca_id": ca_id if isinstance(ca_id, int) else None,
         "template_id": template_id if isinstance(template_id, int) else None,
@@ -338,6 +365,19 @@ class CsrConfig(BaseModel):
     template_id: int | None = None
     max_per_hour: int = Field(default=DEFAULT_MAX_PER_HOUR, ge=1, le=_LIMIT_CEILING)
     max_pending: int = Field(default=DEFAULT_MAX_PENDING, ge=1, le=_LIMIT_CEILING)
+    server_url: str = Field(default="", max_length=300)
+
+
+def _clean_server_url(text: str) -> str:
+    text = text.strip().rstrip("/")
+    if not text:
+        return ""
+    parts = urlsplit(text)
+    # It is shown inside a shell command, so only a plain scheme://host[:port].
+    if parts.scheme not in ("http", "https") or parts.path or parts.query or parts.fragment \
+            or not re.fullmatch(r"(\[[0-9A-Fa-f:]+\]|[A-Za-z0-9.-]+)(:\d{1,5})?", parts.netloc):
+        raise HTTPException(400, "Server address must look like http://host:port")
+    return text
 
 
 @router.put("/config")
@@ -360,6 +400,7 @@ async def put_config(body: CsrConfig, user: AdminUser, db: aiosqlite.Connection 
         "csr_template_id": body.template_id,
         "csr_max_per_hour": body.max_per_hour,
         "csr_max_pending": body.max_pending,
+        "csr_server_url": _clean_server_url(body.server_url),
     }
     for key, value in values.items():
         await db.execute(

@@ -40,7 +40,7 @@ function TargetForm({ initial, onSave, onCancel, saving }: {
 }) {
   const [form, setForm] = useState<FormData>(initial)
   const set = <K extends keyof FormData>(k: K, v: FormData[K]) => setForm(f => ({ ...f, [k]: v }))
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-sky-500'
 
   return (
     <div className="bg-gray-900 border border-sky-500/30 rounded-xl p-5 space-y-4">
@@ -197,7 +197,7 @@ export default function ScanTargets() {
           <label htmlFor="targets-per-page" className="text-xs text-gray-400">Targets per page:</label>
           <select id="targets-per-page" value={pageSize}
             onChange={e => { setPageSize(Number(e.target.value)); setPage(1) }}
-            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-none focus:border-sky-500">
+            className="text-sm bg-gray-800 border border-gray-700 text-white rounded-lg px-2 py-1 focus:outline-hidden focus:border-sky-500">
             {PAGE_SIZE_OPTIONS.map(size => <option key={size} value={size}>{size}</option>)}
           </select>
         </div>
