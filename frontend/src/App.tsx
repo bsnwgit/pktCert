@@ -7,6 +7,7 @@ import { lazy, Suspense } from 'react'
 const Dashboard               = lazy(() => import('./pages/Dashboard'))
 const Certificates            = lazy(() => import('./pages/Certificates'))
 const CtChecks                = lazy(() => import('./pages/CtChecks'))
+const Csr                     = lazy(() => import('./pages/Csr'))
 const Approvals               = lazy(() => import('./pages/Approvals'))
 const ScanTargets             = lazy(() => import('./pages/ScanTargets'))
 const CertificateAuthorities  = lazy(() => import('./pages/CertificateAuthorities'))
@@ -56,6 +57,11 @@ export default function App() {
           <Route path="/certificates" element={
             <ProtectedRoute>
               <Suspense fallback={<PageFallback />}><Certificates /></Suspense>
+            </ProtectedRoute>
+          } />
+          <Route path="/csr" element={
+            <ProtectedRoute>
+              <Suspense fallback={<PageFallback />}><Csr /></Suspense>
             </ProtectedRoute>
           } />
           <Route path="/ct-checks" element={

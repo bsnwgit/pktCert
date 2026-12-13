@@ -227,6 +227,22 @@ approve your own request; withdrawing it is always allowed.
 When approval is off — the default — this page just says so, and issuing
 works exactly as it always has.
 
+## CSR Requests
+
+For a web server that makes its own private key. It sends a certificate signing
+request (CSR), an admin approves it here, and the server collects the
+certificate. The key never leaves the server.
+
+- **Waiting for approval** shows who sent each request and every name it asks
+  for. Choose the certificate authority and template (pre-filled from Settings,
+  if set there), then **Approve** or **Reject**.
+- **History and certificates** lets an admin download the chain or revoke.
+  Approved certificates also appear on the Certificates page.
+- **Settings** holds the allowed subnets, the per-host limits and the defaults.
+- **Commands for the web server** gives the three commands to run there.
+
+To renew, the server sends a new CSR.
+
 ## Alerts
 
 Active/History/Rules tabs, same pattern as the rest of the pkt suite.

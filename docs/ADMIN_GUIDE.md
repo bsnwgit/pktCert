@@ -203,6 +203,29 @@ Nobody can approve their own request. That has a practical consequence worth
 knowing before you switch it on: **an install with one admin account cannot
 approve anything**. The Approvals page detects that and says so.
 
+## CSR requests from web servers
+
+Set up under **CSR Requests** in the sidebar.
+
+The server endpoint, `/csr-submit`, has no login. It is contained by:
+
+- **Allowed subnets** (CIDR). With none listed, everything is refused.
+- **Per-host limits**: requests per hour (default 1) and requests waiting at once
+  (default 1).
+- **Approval**: nothing is signed until an admin approves it.
+
+The address checked is the one the connection came from. Behind a proxy on
+another host every server appears as the proxy, so subnets and limits apply to
+the proxy; `X-Forwarded-For` is honoured only from a proxy on the pktCert machine.
+
+A CSR must be sent as `Content-Type: application/pkcs10`, carry an RSA key of at
+least 2048 bits, an EC key of at least 256 bits or an Ed25519 key, and name only
+DNS names and IP addresses.
+
+The reply holds a ticket the server uses to collect its certificate. Only a hash
+of it is stored, so it cannot be recovered; the chain can also be downloaded from
+the page.
+
 ## Device enrolment (EST and SCEP)
 
 Settings → Enrolment manages the profiles devices authenticate with. A profile

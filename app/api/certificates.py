@@ -506,9 +506,12 @@ def _sign_csr_sync(ca_row: dict, template_row: dict, csr_pem: str, crl_url: str,
     return x509_utils.cert_to_pem(cert)
 
 
-@router.post("/csr", status_code=201)
-async def sign_csr(body: CsrSignRequest, user: AdminUser, db: aiosqlite.Connection = Depends(get_db)):
-    async with db.execute("SELECT * FROM certificate_authorities WHERE id = ?", (body.ca_id,)) as cur:
+async def sign_and_store_csr(
+    db: aiosqlite.Connection, csr_pem: str, ca_id: int, template_id: int, origin: str,
+):
+    """Sign a CSR and record the certificate. Does not commit, so a caller can
+    make it part of a larger change (see app/api/csr.py)."""
+    async with db.execute("SELECT * FROM certificate_authorities WHERE id = ?", (ca_id,)) as cur:
         ca_row = await cur.fetchone()
     if not ca_row:
         raise HTTPException(404, "CA not found")
@@ -517,7 +520,7 @@ async def sign_csr(body: CsrSignRequest, user: AdminUser, db: aiosqlite.Connecti
     refusal = issuance.signing_refusal(ca_row)
     if refusal:
         raise HTTPException(400, refusal)
-    async with db.execute("SELECT * FROM cert_templates WHERE id = ?", (body.template_id,)) as cur:
+    async with db.execute("SELECT * FROM cert_templates WHERE id = ?", (template_id,)) as cur:
         template_row = await cur.fetchone()
     if not template_row:
         raise HTTPException(404, "Template not found")
@@ -526,12 +529,12 @@ async def sign_csr(body: CsrSignRequest, user: AdminUser, db: aiosqlite.Connecti
     # CSR-signed certificate can be revoked here and no relying party can
     # ever discover that — the revocation would live only in this database.
     base_url = await issuance.get_crl_base_url(db)
-    crl_url = f"{base_url}/crl/{body.ca_id}.crl"
-    aia_url = f"{base_url}/aia/{body.ca_id}.crt"
+    crl_url = f"{base_url}/crl/{ca_id}.crl"
+    aia_url = f"{base_url}/aia/{ca_id}.crt"
 
     try:
         cert_pem = await asyncio.to_thread(
-            _sign_csr_sync, dict(ca_row), dict(template_row), body.csr_pem, crl_url, aia_url
+            _sign_csr_sync, dict(ca_row), dict(template_row), csr_pem, crl_url, aia_url
         )
     except Exception as e:
         raise HTTPException(400, f"Failed to sign CSR: {e}")
@@ -546,13 +549,19 @@ async def sign_csr(body: CsrSignRequest, user: AdminUser, db: aiosqlite.Connecti
         (info["common_name"], json.dumps(info["san"]), info["issuer"], info["subject"],
          info["serial_number"], info["fingerprint_sha256"], info["not_before"], info["not_after"],
          info["key_algorithm"], info["key_size"], info["signature_algorithm"],
-         cert_pem, body.ca_id, body.template_id),
+         cert_pem, ca_id, template_id),
     )
     row = await cur.fetchone()
     await db.execute(
         "INSERT INTO cert_events (certificate_id, ca_id, event_type, message) VALUES (?, ?, 'issued', ?)",
-        (row["id"], body.ca_id, f"CSR signed for '{info['common_name']}' by CA '{ca_row['name']}'"),
+        (row["id"], ca_id, f"{origin} — signed for '{info['common_name']}' by CA '{ca_row['name']}'"),
     )
+    return row
+
+
+@router.post("/csr", status_code=201)
+async def sign_csr(body: CsrSignRequest, user: AdminUser, db: aiosqlite.Connection = Depends(get_db)):
+    row = await sign_and_store_csr(db, body.csr_pem, body.ca_id, body.template_id, "CSR upload")
     await db.commit()
     return _cert_out(row)
 

@@ -309,6 +309,15 @@ export const api = {
   cancelRequest: (id: number) =>
     request<CertRequest>(`/approvals/${id}/cancel`, { method: 'POST' }),
 
+  // -- CSR requests from web servers ------------------------------------------------
+  getCsrRequests: () => request<CsrRequest[]>('/csr/requests'),
+  getCsrConfig: () => request<CsrConfig>('/csr/config'),
+  saveCsrConfig: (body: CsrConfig) => request<CsrConfig>('/csr/config', { method: 'PUT', body: JSON.stringify(body) }),
+  approveCsr: (id: number, body: { ca_id: number; template_id: number; note?: string }) =>
+    request<CsrRequest>(`/csr/requests/${id}/approve`, { method: 'POST', body: JSON.stringify(body) }),
+  rejectCsr: (id: number, note = '') =>
+    request<CsrRequest>(`/csr/requests/${id}/reject`, { method: 'POST', body: JSON.stringify({ note }) }),
+
   // -- Enrolment profiles (EST / SCEP device enrolment) ------------------------------
   getEnrollmentProfiles: () => request<EnrollmentProfile[]>('/enrollment-profiles'),
   createEnrollmentProfile: (body: {
@@ -727,6 +736,32 @@ export interface CtCheckRecord {
   fetched_from: string | null
   verdict: CtVerdict
   unexpected_count: number
+}
+
+export interface CsrRequest {
+  id: number
+  status: 'pending' | 'approved' | 'rejected'
+  common_name: string
+  subject: string
+  sans: string[]
+  key_algorithm: string
+  key_size: number
+  source_ip: string
+  requested_at: string
+  decided_by: string | null
+  decided_at: string | null
+  decision_note: string | null
+  certificate_id: number | null
+  certificate_status: string | null
+  certificate_not_after: string | null
+}
+
+export interface CsrConfig {
+  allowed_subnets: string[]
+  ca_id: number | null
+  template_id: number | null
+  max_per_hour: number
+  max_pending: number
 }
 
 export interface CertRequest {

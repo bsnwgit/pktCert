@@ -49,6 +49,7 @@ from app.api import (
     acme as acme_router,
     public_certs as public_certs_router,
     enrollment_profiles as enrollment_profiles_router,
+    csr as csr_router,
 )
 from app.api import resonance as resonance_router
 from app.api import resonance_data as resonance_data_router
@@ -231,7 +232,7 @@ def _decode_setting(raw):
 # would break certificate enrolment rather than inconvenience a user.
 _LOCK_ALLOW_PREFIXES = (
     "/api/health", "/api/suite/", "/api/auth/", "/api/resonance/",
-    "/api/widgets/", "/scep", "/.well-known/", "/assets/", "/acme",
+    "/api/widgets/", "/csr-submit", "/scep", "/.well-known/", "/assets/", "/acme",
     # /aia and /crl are named in the certificates this app issues, and whatever
     # follows those URLs is a TLS stack building a chain or checking revocation
     # — never a person. Redirecting them breaks the certificate rather than
@@ -384,6 +385,10 @@ resonance_data_router.validate_grants(app)
 app.include_router(approvals_router.router, prefix="/api/approvals",   tags=["approvals"])
 app.include_router(enrollment_profiles_router.router, prefix="/api/enrollment-profiles", tags=["enrollment"])
 app.include_router(public_certs_router.router, prefix="/api/public-certs", tags=["public-certs"])
+app.include_router(csr_router.router,       prefix="/api/csr",          tags=["csr"])
+# What a web server talks to: no login, so it is limited by subnet and rate
+# (see app/api/csr.py). Before the SPA catch-all, like the protocols below.
+app.include_router(csr_router.public_router, prefix="/csr-submit",      tags=["csr"])
 # Deliberately outside /api and unauthenticated — see app/api/crl.py's
 # module docstring for why. Registered before the SPA catch-all below so
 # it takes priority over that route's broader "/{full_path:path}" pattern.
