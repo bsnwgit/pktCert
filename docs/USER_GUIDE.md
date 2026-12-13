@@ -235,12 +235,15 @@ certificate. The key never leaves the server.
 
 - The address servers send to is shown at the top of the page. It is this
   machine's own address; set **Server address** under Settings to show a host
-  name instead.
+  name instead. Some apps add the `/csr-submit` path themselves; give those only
+  the part before it.
 - **Waiting for approval** shows who sent each request and every name it asks
   for. Choose the certificate authority and template (pre-filled from Settings,
   if set there), then **Approve** or **Reject**.
 - **History and certificates** lets an admin download the chain or revoke.
-  Approved certificates also appear on the Certificates page.
+  Approved certificates also appear on the Certificates page. A rejected request
+  can be deleted by an admin, for one rejected by mistake: the server can then
+  send it again.
 - **Settings** holds the allowed subnets, the per-host limits and the defaults.
 - **Commands for the web server** gives the three commands to run there.
 

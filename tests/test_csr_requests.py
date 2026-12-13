@@ -185,6 +185,14 @@ async def main() -> int:
     r = other.get(f"/csr-submit/{other_ticket}")
     check("the server is told it was rejected", r.status_code == 403 and r.json()["status"] == "rejected", r.text[:200])
 
+    r = admin.delete(f"/api/csr/requests/{request_id}")
+    check("an approved request cannot be deleted", r.status_code == 409, f"HTTP {r.status_code}")
+    r = admin.delete(f"/api/csr/requests/{other_id}")
+    check("an admin can delete a rejected request", r.status_code == 204, f"HTTP {r.status_code}")
+    check("it is gone from the list", other_id not in [x["id"] for x in admin.get("/api/csr/requests").json()])
+    r = other.get(f"/csr-submit/{other_ticket}")
+    check("its ticket no longer answers", r.status_code == 404, f"HTTP {r.status_code}")
+
     cert_id = run_sql("SELECT id FROM certificates")[0][0]
     admin.post(f"/api/certificates/{cert_id}/revoke", json={"reason_code": "superseded"})
     r = server.get(f"/csr-submit/{ticket}")
